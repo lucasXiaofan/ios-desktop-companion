@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desktop-companion.local/contracts/reward-provider-v1.schema.json",
+  "title": "Desktop Companion Reward Provider",
+  "type": "object",
+  "required": ["protocol", "version", "provider_id", "display_name", "adapter", "drafts", "items"],
+  "properties": {
+    "protocol": {"const": "desktop-companion.reward-provider"},
+    "version": {"const": 1},
+    "provider_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]+$"},
+    "display_name": {"type": "string", "minLength": 1},
+    "adapter": {
+      "type": "object",
+      "required": ["kind", "loadout_protocol"],
+      "properties": {
+        "kind": {"enum": ["file-export", "url-scheme", "local-ipc"]},
+        "loadout_protocol": {"const": "desktop-companion.game-loadout"},
+        "profile": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "drafts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "select_item_type", "rarity", "choice_count"],
+        "properties": {
+          "item_id": {"type": "string"},
+          "display_name": {"type": "string"},
+          "select_item_type": {"type": "string"},
+          "rarity": {"type": "string"},
+          "choice_count": {"type": "integer", "minimum": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "external_id", "display_name", "item_type"],
+        "properties": {
+          "item_id": {"type": "string"},
+          "external_id": {"type": "string"},
+          "display_name": {"type": "string"},
+          "item_type": {"type": "string"},
+          "rarity": {"type": "string"},
+          "metadata": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["profile_id", "slots"],
+        "properties": {
+          "profile_id": {"type": "string"},
+          "display_name": {"type": "string"},
+          "apply_stage": {"type": "string"},
+          "slots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["slot_id", "external_id"],
+              "properties": {
+                "slot_id": {"type": "string"},
+                "external_id": {"type": "string"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": true
+}

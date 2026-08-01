@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desktop-companion.local/contracts/challenge-definition-v2.schema.json",
+  "title": "Desktop Companion Challenge Definition",
+  "description": "A reusable and versioned challenge item. Runs snapshot this object when they start.",
+  "type": "object",
+  "required": ["definition_id", "schema_version", "version", "title", "duration_days", "grace_seconds", "constraints", "reward", "created_at", "updated_at", "archived"],
+  "properties": {
+    "definition_id": {"type": "string"},
+    "schema_version": {"const": 2},
+    "version": {"type": "integer", "minimum": 1},
+    "title": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "duration_days": {"type": "integer", "minimum": 1, "maximum": 365},
+    "grace_seconds": {"type": "integer", "minimum": 0, "maximum": 300},
+    "constraints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["constraint_id", "kind", "label", "match", "max_seconds"],
+        "properties": {
+          "constraint_id": {"type": "string"},
+          "kind": {"const": "usage_limit"},
+          "label": {"type": "string"},
+          "match": {
+            "type": "object",
+            "properties": {
+              "categories": {"type": "array", "items": {"type": "string"}},
+              "terms": {"type": "array", "items": {"type": "string"}},
+              "bundle_ids": {"type": "array", "items": {"type": "string"}},
+              "phone_selection": {"type": "boolean"}
+            }
+          },
+          "max_seconds": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "reward": {
+      "type": "object",
+      "required": ["kind", "provider_id", "rarity"],
+      "properties": {
+        "kind": {"const": "random_card"},
+        "provider_id": {"type": "string"},
+        "rarity": {"type": "string"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "archived": {"type": "boolean"}
+  }
+}

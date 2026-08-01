@@ -1,0 +1,14 @@
+{
+  "schema": "desktop-companion.workspace",
+  "version": 1,
+  "project_root": ".",
+  "task_query": "todo.md",
+  "daily_log_directory": "Daily Log",
+  "activity_log_filename": "{date} Computer Usage.md",
+  "daily_report_filename": "{date}.md",
+  "task_limit": 10,
+  "scan_limit": 2000,
+  "task_sort": "due_desc",
+  "activity_log_interval_seconds": 60,
+  "daily_report_hour": 20
+}

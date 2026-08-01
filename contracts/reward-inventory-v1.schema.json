@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desktop-companion.local/contracts/reward-inventory-v1.schema.json",
+  "title": "Desktop Companion Reward Inventory",
+  "type": "object",
+  "required": ["protocol", "version", "provider_id", "generated_at", "grants"],
+  "properties": {
+    "protocol": {"const": "desktop-companion.reward-inventory"},
+    "version": {"const": 1},
+    "provider_id": {"type": "string"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "grants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "provider_id",
+          "item_id",
+          "item_type",
+          "quantity",
+          "earned_at",
+          "reason_event_id",
+          "metadata"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "provider_id": {"type": "string"},
+          "item_id": {"type": "string"},
+          "item_type": {"type": "string"},
+          "quantity": {"type": "integer"},
+          "earned_at": {"type": "string", "format": "date-time"},
+          "reason_event_id": {"type": "string"},
+          "metadata": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

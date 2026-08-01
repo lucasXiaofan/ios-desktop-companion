@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desktop-companion.local/contracts/game-loadout-v1.schema.json",
+  "title": "Desktop Companion Game Loadout",
+  "description": "A user-approved selection consumed by an external game adapter. The core never edits a game directly.",
+  "type": "object",
+  "required": ["protocol", "version", "provider_id", "profile", "generated_at", "selections", "mandatory_items"],
+  "properties": {
+    "protocol": {"const": "desktop-companion.game-loadout"},
+    "version": {"const": 1},
+    "provider_id": {"type": "string"},
+    "profile": {"type": "string"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "selections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slot_id", "item_id", "external_id", "source_grant_ids"],
+        "properties": {
+          "slot_id": {"type": "string"},
+          "item_id": {"type": "string"},
+          "external_id": {"type": "string"},
+          "source_grant_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string"}
+          },
+          "metadata": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "mandatory_items": {
+      "description": "Active penalties that a game adapter must add independently of user-selected replacement slots.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "external_id", "quantity", "source_grant_ids"],
+        "properties": {
+          "item_id": {"type": "string"},
+          "external_id": {"type": "string"},
+          "quantity": {"type": "integer", "minimum": 1},
+          "source_grant_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string"}
+          },
+          "metadata": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desktop-companion.local/contracts/challenge-run-v2.schema.json",
+  "title": "Desktop Companion Challenge Run",
+  "description": "One independently evaluated execution of a challenge definition.",
+  "type": "object",
+  "required": ["run_id", "definition_id", "definition_version", "schema_version", "title", "status", "started_at", "ends_at", "constraints", "reward", "definition_snapshot"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "definition_id": {"type": "string"},
+    "definition_version": {"type": "integer", "minimum": 1},
+    "schema_version": {"const": 2},
+    "title": {"type": "string"},
+    "status": {"enum": ["active", "completed", "failed", "cancelled"]},
+    "started_at": {"type": "string", "format": "date-time"},
+    "ends_at": {"type": "string", "format": "date-time"},
+    "constraints": {"type": "array", "items": {"type": "object"}},
+    "reward": {"type": "object"},
+    "definition_snapshot": {"type": "object"},
+    "reward_item": {"type": "object"},
+    "failed_constraint_id": {"type": "string"}
+  }
+}

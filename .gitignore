@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Local app bundles and build products
+dist/
+.build/
+apps/macos/.build/
+DerivedData/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local runtime state and secrets
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.log
+.env
+.env.*
+!.env.example
+
+# Generated scratch assets
+tmp/
+
+# Upstream visual references are documented but not redistributed
+apps/macos/Sources/DesktopCompanion/Resources/*-original.png

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desktop-companion.local/contracts/challenge-v1.schema.json",
+  "title": "Desktop Companion Challenge",
+  "description": "A persisted, focus-independent challenge with extensible usage-limit constraints and a provider reward.",
+  "type": "object",
+  "required": [
+    "challenge_id",
+    "schema_version",
+    "title",
+    "status",
+    "duration_days",
+    "grace_seconds",
+    "started_at",
+    "ends_at",
+    "constraints",
+    "reward"
+  ],
+  "properties": {
+    "challenge_id": {"type": "string"},
+    "schema_version": {"const": 1},
+    "title": {"type": "string", "minLength": 1},
+    "status": {"enum": ["active", "completed", "failed", "cancelled"]},
+    "duration_days": {"type": "integer", "minimum": 1, "maximum": 365},
+    "grace_seconds": {"type": "integer", "minimum": 0, "maximum": 300},
+    "started_at": {"type": "string", "format": "date-time"},
+    "ends_at": {"type": "string", "format": "date-time"},
+    "constraints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["constraint_id", "kind", "label", "match", "max_seconds"],
+        "properties": {
+          "constraint_id": {"type": "string"},
+          "kind": {"const": "usage_limit"},
+          "label": {"type": "string"},
+          "match": {
+            "type": "object",
+            "properties": {
+              "categories": {"type": "array", "items": {"type": "string"}},
+              "terms": {"type": "array", "items": {"type": "string"}},
+              "bundle_ids": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "max_seconds": {"type": "integer", "minimum": 0},
+          "usage_seconds": {"type": "integer", "minimum": 0},
+          "continuous_seconds": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "reward": {
+      "type": "object",
+      "required": ["kind", "provider_id", "rarity"],
+      "properties": {
+        "kind": {"const": "random_card"},
+        "provider_id": {"type": "string"},
+        "rarity": {"type": "string"}
+      }
+    }
+  }
+}

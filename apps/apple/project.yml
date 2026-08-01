@@ -1,0 +1,64 @@
+name: DesktopCompanion
+options:
+  bundleIdPrefix: com.example.desktopcompanion
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  CompanionPhone:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: CompanionPhone
+    entitlements:
+      path: Entitlements/CompanionPhone.entitlements
+    info:
+      path: Info/CompanionPhone-Info.plist
+      properties:
+        CFBundleDisplayName: Companion
+        UILaunchScreen: {}
+        NSUserNotificationsUsageDescription: Companion warns you when a chosen activity reaches its limit.
+    dependencies:
+      - target: ActivityMonitor
+        embed: true
+      - target: ShieldConfiguration
+        embed: true
+      - target: ShieldAction
+        embed: true
+
+  ActivityMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: ActivityMonitor
+    entitlements:
+      path: Entitlements/ActivityMonitor.entitlements
+    info:
+      path: Info/ActivityMonitor-Info.plist
+
+  ShieldConfiguration:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShieldConfiguration
+    entitlements:
+      path: Entitlements/ShieldConfiguration.entitlements
+    info:
+      path: Info/ShieldConfiguration-Info.plist
+
+  ShieldAction:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: ShieldAction
+    entitlements:
+      path: Entitlements/ShieldAction.entitlements
+    info:
+      path: Info/ShieldAction-Info.plist

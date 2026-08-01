@@ -1,0 +1,211 @@
+{
+  "provider_id": "game.slay-the-spire-2",
+  "focus_seconds_default": 1500,
+  "condition_model": {
+    "description": "A condition is one measurable yes/no test. The core reads local events or live state, compares the measured value with its target, and records why it passed, failed, or is still waiting.",
+    "states": {
+      "pass": "The current measured value satisfies the comparison.",
+      "fail": "The current measured value contradicts the comparison.",
+      "waiting": "The condition is evaluated only when its event or time window occurs."
+    }
+  },
+  "behavior_rules": [
+    {
+      "rule_id": "streak.focus_quality",
+      "rule_type": "streak",
+      "title": "Focused work streak",
+      "description": "A day qualifies after 2 focused hours, at least one completed Pomodoro, and no issued violations.",
+      "requirements": {
+        "focus_seconds": 7200,
+        "completed_sessions": 1,
+        "max_violations": 0
+      },
+      "conditions": [
+        {
+          "condition_id": "daily.focus_seconds",
+          "title": "Daily focused time",
+          "measurement": "Seconds from focus intervals overlapping the local calendar day",
+          "operator": ">=",
+          "target_from": "requirements.focus_seconds"
+        },
+        {
+          "condition_id": "daily.completed_sessions",
+          "title": "Completed Pomodoros",
+          "measurement": "focus.completed events inside the local calendar day",
+          "operator": ">=",
+          "target_from": "requirements.completed_sessions"
+        },
+        {
+          "condition_id": "daily.violations",
+          "title": "Issued violations",
+          "measurement": "self_control.violation events inside the local calendar day",
+          "operator": "<=",
+          "target_from": "requirements.max_violations"
+        }
+      ],
+      "execution": [
+        "The core totals completed, stopped, and currently running focus intervals inside each local calendar day.",
+        "It counts completed Pomodoros and issued self-control violations in the same day.",
+        "A qualifying day extends the streak; an unfinished current day does not erase yesterday's streak.",
+        "Card unlock rules read the best qualifying-day streak and grant each reward only once."
+      ],
+      "audit_events": ["focus.completed", "focus.abandoned", "self_control.violation", "reward.unlocked"]
+    },
+    {
+      "rule_id": "penalty.focus_restricted_activity",
+      "rule_type": "penalty",
+      "title": "Restricted activity during focus",
+      "description": "Video, social, or games during a Pomodoro start a 30-second grace period, then add one random Curse.",
+      "trigger": {
+        "during": "focus",
+        "categories": ["game", "social", "video"]
+      },
+      "conditions": [
+        {
+          "condition_id": "focus.active",
+          "title": "Focus session is active",
+          "measurement": "Persisted active_focus session exists",
+          "operator": "==",
+          "target": true
+        },
+        {
+          "condition_id": "activity.restricted",
+          "title": "Activity is restricted",
+          "measurement": "Active Mac window or phone policy event category",
+          "operator": "in",
+          "target_from": "trigger.categories"
+        },
+        {
+          "condition_id": "activity.restricted_duration",
+          "title": "Grace period expired",
+          "measurement": "Continuous seconds in the restricted activity",
+          "operator": ">=",
+          "target_from": "warning.grace_seconds"
+        },
+        {
+          "condition_id": "focus.curse_available",
+          "title": "Curse not yet issued this session",
+          "measurement": "active_focus.violation_issued is false",
+          "operator": "==",
+          "target": true
+        }
+      ],
+      "warning": {
+        "grace_seconds": 30,
+        "steps": [
+          {"after_seconds": 0, "remaining_seconds": 30},
+          {"after_seconds": 20, "remaining_seconds": 10}
+        ]
+      },
+      "outcome": {
+        "kind": "random_item",
+        "provider_id": "game.slay-the-spire-2",
+        "item_type": "curse",
+        "max_per_focus": 1,
+        "pool": [
+          "curse.clumsy",
+          "curse.debt",
+          "curse.decay",
+          "curse.doubt",
+          "curse.guilty",
+          "curse.injury",
+          "curse.normality",
+          "curse.regret",
+          "curse.shame",
+          "curse.writhe"
+        ]
+      },
+      "recovery_rule_id": "recovery.clean_focus",
+      "execution": [
+        "The Mac classifies the active app and browser title/URL; iPhone Device Activity can submit the same policy events.",
+        "Only restricted activity observed while a focus session is active starts the grace timer.",
+        "The companion warns at the configured steps, cancels the timer after the user leaves, and issues at most one Curse per focus session.",
+        "The Curse is selected from the configured pool, recorded in the append-only inventory, and exported to the future game mod as a mandatory starting-deck card."
+      ],
+      "audit_events": ["screen_time.threshold_warning", "screen_time.limit_reached", "self_control.violation"]
+    },
+    {
+      "rule_id": "recovery.clean_focus",
+      "rule_type": "recovery",
+      "title": "Clear a Curse",
+      "description": "Complete 2 consecutive clean Pomodoros of at least 25 minutes to remove one active Curse.",
+      "requirements": {
+        "clean_completed_sessions": 2,
+        "minimum_session_seconds": 1500
+      },
+      "conditions": [
+        {
+          "condition_id": "inventory.active_curse",
+          "title": "An active Curse exists",
+          "measurement": "Positive Curse balance in the reward ledger",
+          "operator": ">",
+          "target": 0
+        },
+        {
+          "condition_id": "focus.clean_completed",
+          "title": "Clean Pomodoro completed",
+          "measurement": "focus.completed duration with no violation issued",
+          "operator": ">=",
+          "target_from": "requirements.minimum_session_seconds"
+        },
+        {
+          "condition_id": "recovery.clean_streak",
+          "title": "Consecutive clean Pomodoros",
+          "measurement": "Persisted curse_recovery.clean_sessions count",
+          "operator": ">=",
+          "target_from": "requirements.clean_completed_sessions"
+        }
+      ],
+      "execution": [
+        "A completed focus session counts only when it meets the minimum duration and issued no violation.",
+        "A stopped, short, or violated session resets consecutive clean-session progress to zero.",
+        "When progress reaches the target, the oldest active Curse is removed and recovery progress restarts."
+      ],
+      "audit_events": ["focus.completed", "focus.abandoned", "curse.cleared"]
+    }
+  ],
+  "focus_reward": {
+    "provider_id": "companion.core",
+    "item_id": "forge_point",
+    "conditions": [
+      {
+        "condition_id": "focus.planned_completed",
+        "title": "Planned Pomodoro completed",
+        "measurement": "focus.stop records elapsed seconds at or above planned seconds",
+        "operator": "event",
+        "target": "focus.completed"
+      },
+      {
+        "condition_id": "reward.forge_points",
+        "title": "Enough Forge Points",
+        "measurement": "Current companion.core/forge_point balance",
+        "operator": ">=",
+        "target_from": "draft_threshold.points"
+      }
+    ]
+  },
+  "draft_threshold": {
+    "points": 4,
+    "item_id": "draft.ironclad.common"
+  },
+  "app_categories": {
+    "com.apple.dt.Xcode": "work",
+    "com.openai.codex": "work",
+    "com.microsoft.VSCode": "work",
+    "com.todesktop.230313mzl4w4u92": "work",
+    "md.obsidian": "work",
+    "com.apple.Terminal": "work",
+    "com.googlecode.iterm2": "work",
+    "com.valvesoftware.steam": "game",
+    "com.apple.Safari": "browser",
+    "com.google.Chrome": "browser",
+    "company.thebrowser.Browser": "browser",
+    "com.apple.finder": "neutral"
+  },
+  "title_categories": {
+    "youtube": "video",
+    "instagram": "social",
+    "tiktok": "social",
+    "twitch": "video"
+  }
+}

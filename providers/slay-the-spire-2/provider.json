@@ -1,0 +1,101 @@
+{
+  "protocol": "desktop-companion.reward-provider",
+  "version": 1,
+  "provider_id": "game.slay-the-spire-2",
+  "display_name": "Slay the Spire 2",
+  "adapter": {
+    "kind": "file-export",
+    "loadout_protocol": "desktop-companion.game-loadout",
+    "profile": "ironclad"
+  },
+  "drafts": [
+    {
+      "item_id": "draft.ironclad.common",
+      "display_name": "Ironclad Common Draft",
+      "select_item_type": "card",
+      "rarity": "common",
+      "choice_count": 3
+    }
+  ],
+  "profiles": [
+    {
+      "profile_id": "ironclad",
+      "display_name": "Ironclad starting deck",
+      "apply_stage": "after-opening-ancient",
+      "slots": [
+        {"slot_id": "starter.strike.0", "external_id": "Strike"},
+        {"slot_id": "starter.strike.1", "external_id": "Strike"},
+        {"slot_id": "starter.strike.2", "external_id": "Strike"},
+        {"slot_id": "starter.strike.3", "external_id": "Strike"},
+        {"slot_id": "starter.strike.4", "external_id": "Strike"},
+        {"slot_id": "starter.defend.0", "external_id": "Defend"},
+        {"slot_id": "starter.defend.1", "external_id": "Defend"},
+        {"slot_id": "starter.defend.2", "external_id": "Defend"},
+        {"slot_id": "starter.defend.3", "external_id": "Defend"},
+        {"slot_id": "starter.bash.0", "external_id": "Bash"}
+      ]
+    }
+  ],
+  "items": [
+    {"item_id": "card.ironclad.anger", "external_id": "Anger", "display_name": "Anger", "item_type": "card", "rarity": "common", "metadata": {"cost": 0, "effect": "Deal 6 damage. Add a copy of this card into your Discard Pile.", "art_asset": "card-anger"}},
+    {"item_id": "card.ironclad.armaments", "external_id": "Armaments", "display_name": "Armaments", "item_type": "card", "rarity": "common", "metadata": {"cost": 1, "effect": "Gain 5 Block. Upgrade a card in your Hand.", "art_asset": "card-armaments"}},
+    {"item_id": "card.ironclad.body_slam", "external_id": "BodySlam", "display_name": "Body Slam", "item_type": "card", "rarity": "common", "metadata": {"cost": 1, "effect": "Deal damage equal to your Block.", "art_asset": "card-body-slam"}},
+    {"item_id": "card.ironclad.cleave", "external_id": "Cleave", "display_name": "Cleave", "item_type": "card", "rarity": "common", "metadata": {"cost": 1, "effect": "Deal 8 damage to ALL enemies.", "art_asset": "card-cleave"}},
+    {"item_id": "card.ironclad.headbutt", "external_id": "Headbutt", "display_name": "Headbutt", "item_type": "card", "rarity": "common", "metadata": {"cost": 1, "effect": "Deal 9 damage. Put a card from your Discard Pile on top of your Draw Pile.", "art_asset": "card-headbutt"}},
+    {"item_id": "card.ironclad.iron_wave", "external_id": "IronWave", "display_name": "Iron Wave", "item_type": "card", "rarity": "common", "metadata": {"cost": 1, "effect": "Gain 5 Block. Deal 5 damage.", "art_asset": "card-iron-wave"}},
+    {"item_id": "card.ironclad.perfected_strike", "external_id": "PerfectedStrike", "display_name": "Perfected Strike", "item_type": "card", "rarity": "common", "metadata": {"cost": 2, "effect": "Deal 6 damage. Deals 2 additional damage for ALL your cards containing Strike.", "art_asset": "card-perfected-strike"}},
+    {"item_id": "card.ironclad.pommel_strike", "external_id": "PommelStrike", "display_name": "Pommel Strike", "item_type": "card", "rarity": "common", "metadata": {"cost": 1, "effect": "Deal 9 damage. Draw 1 card.", "art_asset": "card-pommel-strike"}},
+    {"item_id": "card.ironclad.shrug_it_off", "external_id": "ShrugItOff", "display_name": "Shrug It Off", "item_type": "card", "rarity": "common", "metadata": {"cost": 1, "effect": "Gain 8 Block. Draw 1 card.", "art_asset": "card-shrug-it-off"}},
+    {"item_id": "card.ironclad.true_grit", "external_id": "TrueGrit", "display_name": "True Grit", "item_type": "card", "rarity": "common", "metadata": {"cost": 1, "effect": "Gain 7 Block. Exhaust 1 card at random.", "art_asset": "card-true-grit"}},
+    {
+      "item_id": "card.ironclad.twin_strike",
+      "external_id": "TwinStrike",
+      "display_name": "Twin Strike",
+      "item_type": "card",
+      "rarity": "common",
+      "metadata": {
+        "cost": 1,
+        "effect": "Deal 5 damage twice.",
+        "art_asset": "card-twin-strike",
+        "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3ATwin_Strike",
+        "unlock": {
+          "kind": "streak",
+          "rule_id": "streak.focus_quality",
+          "days": 2
+        }
+      }
+    },
+    {
+      "item_id": "card.ironclad.sword_boomerang",
+      "external_id": "SwordBoomerang",
+      "display_name": "Sword Boomerang",
+      "item_type": "card",
+      "rarity": "common",
+      "metadata": {
+        "cost": 1,
+        "effect": "Deal 3 damage to a random enemy 3 times.",
+        "art_asset": "card-sword-boomerang",
+        "reference_url": "https://slaythespire.org/wiki/cards/sword-boomerang",
+        "unlock": {
+          "kind": "streak",
+          "rule_id": "streak.focus_quality",
+          "days": 3
+        }
+      }
+    },
+    {"item_id": "card.ironclad.barricade", "external_id": "Barricade", "display_name": "Barricade", "item_type": "card", "rarity": "rare", "metadata": {"cost": 3, "effect": "Block is not removed at the start of your turn.", "art_asset": "card-barricade"}},
+    {"item_id": "card.ironclad.demon_form", "external_id": "DemonForm", "display_name": "Demon Form", "item_type": "card", "rarity": "rare", "metadata": {"cost": 3, "effect": "At the start of your turn, gain Strength.", "art_asset": "card-demon-form"}},
+    {"item_id": "card.ironclad.offering", "external_id": "Offering", "display_name": "Offering", "item_type": "card", "rarity": "rare", "metadata": {"cost": 0, "effect": "Lose HP. Gain Energy and draw cards. Exhaust.", "art_asset": "card-offering"}},
+    {"item_id": "curse.clumsy", "external_id": "Clumsy", "display_name": "Clumsy", "item_type": "curse", "rarity": "curse", "metadata": {"effect": "Unplayable. Ethereal.", "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3AClumsy", "recovery_rule_id": "recovery.clean_focus"}},
+    {"item_id": "curse.debt", "external_id": "Debt", "display_name": "Debt", "item_type": "curse", "rarity": "curse", "metadata": {"effect": "Unplayable. At end of turn, lose 10 Gold if this is in your Hand.", "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3ADebt", "recovery_rule_id": "recovery.clean_focus"}},
+    {"item_id": "curse.decay", "external_id": "Decay", "display_name": "Decay", "item_type": "curse", "rarity": "curse", "metadata": {"effect": "Unplayable. At end of turn, take 2 damage if this is in your Hand.", "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3ADecay", "recovery_rule_id": "recovery.clean_focus"}},
+    {"item_id": "curse.doubt", "external_id": "Doubt", "display_name": "Doubt", "item_type": "curse", "rarity": "curse", "metadata": {"effect": "Unplayable. At end of turn, gain 1 Weak if this is in your Hand.", "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3ADoubt", "recovery_rule_id": "recovery.clean_focus"}},
+    {"item_id": "curse.guilty", "external_id": "Guilty", "display_name": "Guilty", "item_type": "curse", "rarity": "curse", "metadata": {"effect": "A persistent detrimental Curse card.", "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3AGuilty", "recovery_rule_id": "recovery.clean_focus"}},
+    {"item_id": "curse.injury", "external_id": "Injury", "display_name": "Injury", "item_type": "curse", "rarity": "curse", "metadata": {"effect": "Unplayable.", "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3AInjury", "recovery_rule_id": "recovery.clean_focus"}},
+    {"item_id": "curse.normality", "external_id": "Normality", "display_name": "Normality", "item_type": "curse", "rarity": "curse", "metadata": {"effect": "Unplayable. Restricts cards played while held.", "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3ANormality", "recovery_rule_id": "recovery.clean_focus"}},
+    {"item_id": "curse.regret", "external_id": "Regret", "display_name": "Regret", "item_type": "curse", "rarity": "curse", "metadata": {"effect": "Unplayable. At end of turn, lose 1 HP per card in your Hand.", "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3ARegret", "recovery_rule_id": "recovery.clean_focus"}},
+    {"item_id": "curse.shame", "external_id": "Shame", "display_name": "Shame", "item_type": "curse", "rarity": "curse", "metadata": {"effect": "Unplayable. At end of turn, gain 1 Frail if this is in your Hand.", "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3AShame", "recovery_rule_id": "recovery.clean_focus"}},
+    {"item_id": "curse.writhe", "external_id": "Writhe", "display_name": "Writhe", "item_type": "curse", "rarity": "curse", "metadata": {"effect": "Unplayable. Innate.", "reference_url": "https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2%3AWrithe", "recovery_rule_id": "recovery.clean_focus"}}
+  ],
+  "compatibility_note": "external_id values are adapter symbols and must be verified against the installed game/mod API before phase 4."
+}
