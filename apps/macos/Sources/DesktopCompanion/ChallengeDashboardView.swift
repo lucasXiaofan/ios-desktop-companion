@@ -337,7 +337,7 @@ private final class ChallengeDefinitionRow: NSView {
         super.init(frame: frameRect)
         wantsLayer = true
         layer?.cornerRadius = 8
-        layer?.backgroundColor = NSColor.controlBackgroundColor.cgColor
+        layer?.backgroundColor = CompanionTheme.surface.cgColor
         title.font = .systemFont(ofSize: 13, weight: .semibold)
         detail.font = .systemFont(ofSize: 11)
         detail.textColor = .secondaryLabelColor

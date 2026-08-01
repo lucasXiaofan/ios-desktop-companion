@@ -12,12 +12,7 @@ final class ChangelogView: NSView, NSTextViewDelegate {
         super.init(frame: frameRect)
         appearance = NSAppearance(named: .aqua)
         wantsLayer = true
-        layer?.backgroundColor = NSColor(
-            calibratedRed: 0.98,
-            green: 0.94,
-            blue: 0.84,
-            alpha: 1
-        ).cgColor
+        layer?.backgroundColor = CompanionTheme.cream.cgColor
         configureContent()
         reload()
     }
@@ -65,12 +60,7 @@ final class ChangelogView: NSView, NSTextViewDelegate {
         textView.appearance = NSAppearance(named: .aqua)
         textView.font = .systemFont(ofSize: 12)
         textView.textContainerInset = NSSize(width: 18, height: 16)
-        textView.backgroundColor = NSColor(
-            calibratedRed: 1,
-            green: 0.985,
-            blue: 0.94,
-            alpha: 1
-        )
+        textView.backgroundColor = CompanionTheme.surface
         textView.textColor = Self.ink
         textView.linkTextAttributes = [
             .foregroundColor: NSColor(
@@ -89,12 +79,7 @@ final class ChangelogView: NSView, NSTextViewDelegate {
         scroll.wantsLayer = true
         scroll.layer?.cornerRadius = 14
         scroll.layer?.borderWidth = 1
-        scroll.layer?.borderColor = NSColor(
-            calibratedRed: 0.72,
-            green: 0.61,
-            blue: 0.45,
-            alpha: 0.42
-        ).cgColor
+        scroll.layer?.borderColor = CompanionTheme.border.cgColor
 
         let stack = NSStackView(views: [title, explanation, buttons, scroll])
         stack.orientation = .vertical

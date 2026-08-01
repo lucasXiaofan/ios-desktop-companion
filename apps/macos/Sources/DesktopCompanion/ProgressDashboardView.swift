@@ -413,8 +413,8 @@ private final class ConditionModelView: NSView {
         super.init(frame: frameRect)
         wantsLayer = true
         layer?.cornerRadius = 12
-        layer?.backgroundColor = NSColor.systemBlue.withAlphaComponent(0.08).cgColor
-        layer?.borderColor = NSColor.systemBlue.withAlphaComponent(0.3).cgColor
+        layer?.backgroundColor = CompanionTheme.raisedSurface.cgColor
+        layer?.borderColor = CompanionTheme.border.cgColor
         layer?.borderWidth = 1
     }
 
@@ -497,8 +497,8 @@ private final class ConditionGroupView: NSView {
         super.init(frame: frameRect)
         wantsLayer = true
         layer?.cornerRadius = 10
-        layer?.backgroundColor = NSColor.controlBackgroundColor.cgColor
-        layer?.borderColor = NSColor.separatorColor.cgColor
+        layer?.backgroundColor = CompanionTheme.surface.cgColor
+        layer?.borderColor = CompanionTheme.border.cgColor
         layer?.borderWidth = 1
     }
 
@@ -646,8 +646,8 @@ private final class BehaviorRuleCardView: NSView {
         wantsLayer = true
         layer?.cornerRadius = 12
         layer?.borderWidth = 1
-        layer?.borderColor = NSColor.separatorColor.cgColor
-        layer?.backgroundColor = NSColor.controlBackgroundColor.cgColor
+        layer?.borderColor = CompanionTheme.border.cgColor
+        layer?.backgroundColor = CompanionTheme.surface.cgColor
     }
 
     required init?(coder: NSCoder) {
@@ -958,7 +958,7 @@ private final class CompactCardRowView: NSView {
         super.init(frame: frameRect)
         wantsLayer = true
         layer?.cornerRadius = 7
-        layer?.backgroundColor = NSColor.controlBackgroundColor.cgColor
+        layer?.backgroundColor = CompanionTheme.surface.cgColor
         status.font = .systemFont(ofSize: 13, weight: .bold)
         name.font = .systemFont(ofSize: 13, weight: .medium)
         rarity.font = .systemFont(ofSize: 11)
@@ -1188,8 +1188,8 @@ private final class RewardCardView: NSView {
         super.init(frame: frameRect)
         wantsLayer = true
         layer?.cornerRadius = 10
-        layer?.backgroundColor = NSColor.controlBackgroundColor.cgColor
-        layer?.borderColor = NSColor.separatorColor.cgColor
+        layer?.backgroundColor = CompanionTheme.surface.cgColor
+        layer?.borderColor = CompanionTheme.border.cgColor
         layer?.borderWidth = 1
         toolTip = "Click to enlarge this card"
 

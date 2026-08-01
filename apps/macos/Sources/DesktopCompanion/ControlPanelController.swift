@@ -121,6 +121,9 @@ final class ControlPanelController: NSWindowController {
         )
         window.title = "Desktop Companion"
         window.appearance = NSAppearance(named: .aqua)
+        window.backgroundColor = CompanionTheme.cream
+        window.titlebarAppearsTransparent = true
+        window.titlebarSeparatorStyle = .none
         window.isReleasedWhenClosed = false
         window.level = .floating
         window.minSize = NSSize(width: 520, height: 620)
@@ -272,6 +275,9 @@ final class ControlPanelController: NSWindowController {
 
     private func configureContent() {
         guard let content = window?.contentView else { return }
+        content.appearance = NSAppearance(named: .aqua)
+        content.wantsLayer = true
+        content.layer?.backgroundColor = CompanionTheme.cream.cgColor
         monitorStatusLabel.font = .systemFont(ofSize: 12, weight: .medium)
         monitorStatusLabel.textColor = .secondaryLabelColor
         activityLabel.font = .systemFont(ofSize: 16, weight: .semibold)
@@ -681,12 +687,15 @@ final class ControlPanelController: NSWindowController {
         pages = [home, rules, cards, challenge, changelog, settings]
 
         navigation.selectedSegment = 0
+        navigation.appearance = NSAppearance(named: .aqua)
         navigation.target = self
         navigation.action = #selector(navigationChanged)
         navigation.segmentDistribution = .fillEqually
         navigation.toolTip = "Pages · keyboard shortcuts ⌘1 through ⌘6"
         navigation.translatesAutoresizingMaskIntoConstraints = false
         pageHost.translatesAutoresizingMaskIntoConstraints = false
+        pageHost.wantsLayer = true
+        pageHost.layer?.backgroundColor = CompanionTheme.cream.cgColor
         content.addSubview(navigation)
         content.addSubview(pageHost)
         for page in pages {
@@ -737,11 +746,16 @@ final class ControlPanelController: NSWindowController {
 
         let document = FlippedDocumentView()
         document.translatesAutoresizingMaskIntoConstraints = false
+        document.wantsLayer = true
+        document.layer?.backgroundColor = CompanionTheme.cream.cgColor
         document.addSubview(stack)
         let scroll = NSScrollView()
         scroll.documentView = document
         scroll.hasVerticalScroller = true
-        scroll.drawsBackground = false
+        scroll.drawsBackground = true
+        scroll.backgroundColor = CompanionTheme.cream
+        scroll.contentView.drawsBackground = true
+        scroll.contentView.backgroundColor = CompanionTheme.cream
         NSLayoutConstraint.activate([
             stack.leadingAnchor.constraint(
                 equalTo: document.leadingAnchor,

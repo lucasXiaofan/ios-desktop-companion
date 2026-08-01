@@ -6,6 +6,12 @@
 
 Newest changes go first. The dashboard watches this file and refreshes automatically; code references are clickable and open at the referenced line in VS Code.
 
+### 2026-08-01 16:12 PDT — Restored the dashboard's cream visual system
+
+- **Readable dashboard surfaces:** replaced appearance-dependent layer colors with one explicit companion palette, preventing Rules, Cards, and Challenge panels from becoming black while their text remains dark. Code: `apps/macos/Sources/DesktopCompanion/CompanionTheme.swift:3`, `apps/macos/Sources/DesktopCompanion/ProgressDashboardView.swift:411`, `apps/macos/Sources/DesktopCompanion/ChallengeDashboardView.swift:336`.
+- **Cream from title bar to page content:** the dashboard window, title bar, page host, scrolling documents, cards, borders, and rendered changelog now consistently use the task bubble's warm cream family. Code: `apps/macos/Sources/DesktopCompanion/ControlPanelController.swift:116`, `apps/macos/Sources/DesktopCompanion/ControlPanelController.swift:276`, `apps/macos/Sources/DesktopCompanion/ControlPanelController.swift:737`, `apps/macos/Sources/DesktopCompanion/ChangelogView.swift:10`.
+- **Rendered UI verification:** rebuilt and relaunched the packaged app, then visually inspected Home, Rules, Cards, Challenge, Changes, Settings, Quick Capture, and Luna Conversation; all remained readable and no overlay regression was found.
+
 ### 2026-08-01 15:59 PDT — GitHub-ready project documentation and ignore policy
 
 - **Concise project guide:** rewrote the root README around the goal of supporting a working/learning journey through friction reduction, visible progress, monitoring, and meaningful rewards. It now covers building, first launch, workspace configuration, Obsidian integration, task syntax, diary behavior, shortcuts, privacy, Luna access, and development checks. Documentation: `README.md:1`.
@@ -43,7 +49,7 @@ Newest changes go first. The dashboard watches this file and refreshes automatic
 | Feature | Expectation | Primary code / script |
 |---|---|---|
 | App lifecycle & core IPC | 单实例 macOS app 启动 Python core；双方只通过 versioned JSON Lines 通信。 | `apps/macos/Sources/DesktopCompanion/main.swift`, `SingleInstanceLock.swift`, `CoreClient.swift`; `core/companion/__main__.py`, `engine.py` |
-| Desktop companion UI | 透明可移动 sprite 展示 idle/focus/warn/reward；气泡和 dashboard 提供任务、计时、规则、进度与卡牌入口。 | `AppDelegate.swift`, `SpriteView.swift`, `StatusBubbleView.swift`, `ControlPanelController.swift`, `ProgressDashboardView.swift` |
+| Desktop companion UI | 透明可移动 sprite 展示 idle/focus/warn/reward；气泡和 dashboard 使用统一的 warm cream palette，并提供任务、计时、规则、进度与卡牌入口。 | `AppDelegate.swift`, `SpriteView.swift`, `StatusBubbleView.swift`, `CompanionTheme.swift`, `ControlPanelController.swift`, `ProgressDashboardView.swift` |
 | Focus timer | 开始、恢复、轮询和停止 Pomodoro；完成才发奖励，异常退出后状态仍可恢复。 | `AppDelegate.swift`; `core/companion/engine.py`, `progress.py`, `store.py` |
 | Activity monitoring & warnings | 低频读取前台 app；可选 Accessibility 读取浏览器标题/URL；专注时进入受限类别先警告，持续违规才加 Curse。 | `ActivityMonitor.swift`, `AppDelegate.swift`; `core/companion/config.py`, `engine.py`; `configs/rules.sts2.json` |
 | Markdown tasks | 扫描配置范围内的待办；选择时加稳定 marker；计时只更新 `spent`，完成只修改对应任务。 | `WorkspaceManager.swift`, `AppDelegate.swift`; `core/companion/markdown_tasks.py` |
